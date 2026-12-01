@@ -1,0 +1,23 @@
+{
+  "name": "playwright-qa-portfolio",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript test automation portfolio: UI tests with Page Objects, API tests, desktop and mobile viewports, and GitHub Actions CI.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QAhmedM/playwright-qa-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/QAhmedM/playwright-qa-portfolio/issues"
+  },
+  "homepage": "https://github.com/QAhmedM/playwright-qa-portfolio#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  }
+}
