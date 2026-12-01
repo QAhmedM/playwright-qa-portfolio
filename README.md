@@ -83,12 +83,13 @@ npm install
 npx playwright install
 ```
 
-| Command            | What it does                              |
-| ------------------ | ----------------------------------------- |
-| `npm test`         | Runs all UI and API tests                 |
-| `npm run test:ui`  | Runs the UI tests in all 5 browser setups |
-| `npm run test:api` | Runs the API tests                        |
-| `npm run report`   | Opens the HTML report of the last run     |
+| Command             | What it does                              |
+| ------------------- | ----------------------------------------- |
+| `npm test`          | Runs all UI and API tests                 |
+| `npm run test:ui`   | Runs the UI tests in all 5 browser setups |
+| `npm run test:api`  | Runs the API tests                        |
+| `npm run report`    | Opens the HTML report of the last run     |
+| `npm run typecheck` | Checks all TypeScript code (strict mode)  |
 
 On Windows PowerShell, use `npm.cmd` and `npx.cmd` if script execution is blocked.
 
