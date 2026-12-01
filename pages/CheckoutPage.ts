@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export class CheckoutPage {
   readonly title: Locator;
@@ -26,9 +26,21 @@ export class CheckoutPage {
   }
 
   async fillInformation(info: { firstName?: string; lastName?: string; postalCode?: string }) {
-    if (info.firstName !== undefined) await this.firstName.fill(info.firstName);
-    if (info.lastName !== undefined) await this.lastName.fill(info.lastName);
-    if (info.postalCode !== undefined) await this.postalCode.fill(info.postalCode);
+    if (info.firstName !== undefined) await this.fillAndVerify(this.firstName, info.firstName);
+    if (info.lastName !== undefined) await this.fillAndVerify(this.lastName, info.lastName);
+    if (info.postalCode !== undefined) await this.fillAndVerify(this.postalCode, info.postalCode);
+  }
+
+  /**
+   * The form is a React page. Very rarely (seen once in WebKit) a re-render right after the
+   * page opens clears a value that was just typed. Re-fill until the field keeps the value,
+   * instead of using a fixed wait or relying on test retries.
+   */
+  private async fillAndVerify(field: Locator, value: string) {
+    await expect(async () => {
+      await field.fill(value);
+      await expect(field).toHaveValue(value, { timeout: 1_000 });
+    }).toPass({ timeout: 10_000 });
   }
 
   async continue() {
