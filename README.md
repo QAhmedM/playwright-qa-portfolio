@@ -9,6 +9,8 @@ UI and API test automation with Playwright and TypeScript, running on desktop an
 Built by Ahmed Muminović, Senior QA Engineer with 5+ years in manual, API and mobile testing.
 [Upwork profile](https://www.upwork.com/freelancers/ahmedmuminovic)
 
+Built with Claude Code as a coding assistant. Test design, review and decisions are mine.
+
 ## What is tested
 
 15 tests on two public practice applications. The UI tests run in 5 browser setups, so one full run executes 47 checks.
