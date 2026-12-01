@@ -24,3 +24,6 @@ Public QA portfolio: Playwright + TypeScript. A small, clean project that recrui
    for the UI tests. API tests run in one project only.
 5. GitHub Actions: run all tests on every push and pull request, and upload the HTML report as an artifact.
 6. `README.md`: what is tested and why, project structure, how to run it locally, and the CI status badge.
+   Include a short "Defects found" section:
+   - Defect: `POST /booking` with missing fields returns 500 instead of 400 (test marked `test.fail()`).
+   - Remark (not a defect, documented behaviour): `DELETE /booking/:id` returns 201 Created instead of 200/204.

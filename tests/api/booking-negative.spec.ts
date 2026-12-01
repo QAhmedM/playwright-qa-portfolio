@@ -9,15 +9,15 @@ test.use({
 });
 
 test.describe('Booking API - negative cases', () => {
-  test('POST /booking with missing required fields is rejected', async ({ request }) => {
+  // Known defect: Restful Booker answers invalid input with 500 Internal Server Error
+  // instead of 400 Bad Request. test.fail() keeps CI green while the defect exists and
+  // turns red as soon as the API is fixed, so the marker can then be removed.
+  test.fail('POST /booking with missing required fields returns 400', async ({ request }) => {
     const { firstname, lastname, ...incomplete } = newBooking();
 
     const response = await request.post('/booking', { data: incomplete });
 
-    expect(response.ok()).toBeFalsy();
-    // Restful Booker returns 500 here. A well-behaved API would return 400 Bad Request;
-    // the test pins the current behaviour so a change is noticed.
-    expect(response.status()).toBe(500);
+    expect(response.status()).toBe(400);
   });
 
   test('PUT /booking/:id without a token is forbidden and changes nothing', async ({ request }) => {
