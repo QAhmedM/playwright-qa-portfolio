@@ -2,12 +2,6 @@ import { test, expect } from '@playwright/test';
 import { newBooking } from '../../fixtures/booking';
 import { authHeader, createBooking, getAuthToken } from './helpers';
 
-// TODO(step 4): move these settings into the API project in playwright.config.ts.
-test.use({
-  baseURL: 'https://restful-booker.herokuapp.com',
-  extraHTTPHeaders: { Accept: 'application/json' },
-});
-
 test.describe('Booking API', () => {
   test('POST /booking creates a booking and returns its ID', async ({ request }) => {
     const booking = newBooking();

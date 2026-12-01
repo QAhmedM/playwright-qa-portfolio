@@ -2,12 +2,6 @@ import { test, expect } from '@playwright/test';
 import { NON_EXISTENT_BOOKING_ID, newBooking } from '../../fixtures/booking';
 import { createBooking } from './helpers';
 
-// TODO(step 4): move these settings into the API project in playwright.config.ts.
-test.use({
-  baseURL: 'https://restful-booker.herokuapp.com',
-  extraHTTPHeaders: { Accept: 'application/json' },
-});
-
 test.describe('Booking API - negative cases', () => {
   // Known defect: Restful Booker answers invalid input with 500 Internal Server Error
   // instead of 400 Bad Request. test.fail() keeps CI green while the defect exists and

@@ -1,82 +1,51 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+const UI_BASE_URL = 'https://www.saucedemo.com';
+const API_BASE_URL = 'https://restful-booker.herokuapp.com';
+
+/** Settings shared by every UI project (desktop and mobile). */
+const ui = {
+  testDir: './tests/ui',
+  use: {
+    baseURL: UI_BASE_URL,
+    /* Sauce Demo marks elements with data-test="...", so getByTestId() uses that attribute. */
+    testIdAttribute: 'data-test',
+  },
+};
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: './tests',
-  /* Run tests in files in parallel */
   fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
+  /* Fail the build on CI if test.only was left in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
+  /* Retry on CI only: public demo sites can have network hiccups. */
   retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://www.saucedemo.com',
-
-    /* Sauce Demo marks elements with data-test="...", so getByTestId() uses that attribute. */
-    testIdAttribute: 'data-test',
-
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
   },
 
-  /* Configure projects for major browsers */
   projects: [
+    /* UI tests: desktop browsers */
+    { name: 'chromium', ...ui, use: { ...devices['Desktop Chrome'], ...ui.use } },
+    { name: 'firefox', ...ui, use: { ...devices['Desktop Firefox'], ...ui.use } },
+    { name: 'webkit', ...ui, use: { ...devices['Desktop Safari'], ...ui.use } },
+
+    /* UI tests: mobile viewports */
+    { name: 'mobile-iphone', ...ui, use: { ...devices['iPhone 15'], ...ui.use } },
+    { name: 'mobile-pixel', ...ui, use: { ...devices['Pixel 7'], ...ui.use } },
+
+    /* API tests: no browser needed, so they run once in a single project. */
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'api',
+      testDir: './tests/api',
+      use: {
+        baseURL: API_BASE_URL,
+        extraHTTPHeaders: { Accept: 'application/json' },
+      },
     },
-
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
   ],
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });
