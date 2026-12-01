@@ -12,7 +12,7 @@ export class CheckoutPage {
   readonly subtotal: Locator;
   readonly completeHeader: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {
     this.title = page.getByTestId('title');
     this.firstName = page.getByPlaceholder('First Name');
     this.lastName = page.getByPlaceholder('Last Name');
