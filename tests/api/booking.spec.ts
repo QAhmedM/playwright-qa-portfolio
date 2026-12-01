@@ -1,21 +1,21 @@
-import { test, expect } from '@playwright/test';
 import { newBooking } from '../../fixtures/booking';
-import { authHeader, createBooking, getAuthToken } from './helpers';
+import { authHeader, expect, test } from './helpers';
 
 test.describe('Booking API', () => {
-  test('POST /booking creates a booking and returns its ID', async ({ request }) => {
+  test('POST /booking creates a booking and returns its ID', async ({ request, bookings }) => {
     const booking = newBooking();
 
     const response = await request.post('/booking', { data: booking });
 
     expect(response.status()).toBe(200);
     const body = await response.json();
+    bookings.track(body.bookingid);
     expect(body.bookingid).toEqual(expect.any(Number));
     expect(body.booking).toEqual(booking);
   });
 
-  test('GET /booking/:id returns the stored booking', async ({ request }) => {
-    const { id, booking } = await createBooking(request);
+  test('GET /booking/:id returns the stored booking', async ({ request, bookings }) => {
+    const { id, booking } = await bookings.create();
 
     const response = await request.get(`/booking/${id}`);
 
@@ -23,9 +23,9 @@ test.describe('Booking API', () => {
     expect(await response.json()).toEqual(booking);
   });
 
-  test('PUT /booking/:id with a valid token updates the booking', async ({ request }) => {
-    const { id } = await createBooking(request);
-    const token = await getAuthToken(request);
+  test('PUT /booking/:id with a valid token updates the booking', async ({ request, bookings }) => {
+    const { id } = await bookings.create();
+    const token = await bookings.authToken();
     const updated = newBooking({ firstname: 'John', totalprice: 300, depositpaid: false });
 
     const response = await request.put(`/booking/${id}`, {
@@ -39,9 +39,9 @@ test.describe('Booking API', () => {
     expect(await stored.json()).toEqual(updated);
   });
 
-  test('DELETE /booking/:id with a valid token removes the booking', async ({ request }) => {
-    const { id } = await createBooking(request);
-    const token = await getAuthToken(request);
+  test('DELETE /booking/:id with a valid token removes the booking', async ({ request, bookings }) => {
+    const { id } = await bookings.create();
+    const token = await bookings.authToken();
 
     const response = await request.delete(`/booking/${id}`, { headers: authHeader(token) });
 
